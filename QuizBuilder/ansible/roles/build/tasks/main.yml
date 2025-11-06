@@ -1,0 +1,17 @@
+---
+- name: Build backend image
+  community.docker.docker_image:
+    name: "{{ backend_image }}"
+    build:
+      path: "{{ playbook_dir }}/../..//backend"
+    source: build
+
+- name: Build frontend image
+  community.docker.docker_image:
+    name: "{{ frontend_image }}"
+    build:
+      path: "{{ playbook_dir }}/../..//frontend"
+      args:
+        VITE_API_BASE_URL: "/api"
+    source: build
+

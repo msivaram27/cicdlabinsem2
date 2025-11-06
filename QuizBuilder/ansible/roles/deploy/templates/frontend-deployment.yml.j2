@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quizbuilder-frontend
+  namespace: {{ namespace }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: quizbuilder-frontend
+  template:
+    metadata:
+      labels:
+        app: quizbuilder-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: {{ frontend_image }}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: {{ frontend_port }}
+

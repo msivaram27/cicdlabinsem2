@@ -1,0 +1,11 @@
+---
+- name: Build images and deploy QuizBuilder to Kubernetes
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars_files:
+    - group_vars/all.yml
+  roles:
+    - build
+    - deploy
+

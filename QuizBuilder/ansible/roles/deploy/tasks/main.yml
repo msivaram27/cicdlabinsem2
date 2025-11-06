@@ -1,0 +1,52 @@
+---
+- name: Ensure namespace exists
+  community.kubernetes.k8s:
+    state: present
+    definition: "{{ lookup('template', 'templates/namespace.yml.j2') }}"
+
+- name: Apply MySQL secret
+  community.kubernetes.k8s:
+    state: present
+    definition: "{{ lookup('template', 'templates/mysql-secret.yml.j2') }}"
+
+- name: Apply MySQL configmap
+  community.kubernetes.k8s:
+    state: present
+    definition: "{{ lookup('template', 'templates/mysql-configmap.yml.j2') }}"
+
+- name: Deploy MySQL
+  community.kubernetes.k8s:
+    state: present
+    definition: "{{ lookup('template', 'templates/mysql-statefulset.yml.j2') }}"
+
+- name: Expose MySQL service
+  community.kubernetes.k8s:
+    state: present
+    definition: "{{ lookup('template', 'templates/mysql-service.yml.j2') }}"
+
+- name: Deploy backend
+  community.kubernetes.k8s:
+    state: present
+    definition: "{{ lookup('template', 'templates/backend-deployment.yml.j2') }}"
+
+- name: Expose backend service
+  community.kubernetes.k8s:
+    state: present
+    definition: "{{ lookup('template', 'templates/backend-service.yml.j2') }}"
+
+- name: Deploy frontend
+  community.kubernetes.k8s:
+    state: present
+    definition: "{{ lookup('template', 'templates/frontend-deployment.yml.j2') }}"
+
+- name: Expose frontend service
+  community.kubernetes.k8s:
+    state: present
+    definition: "{{ lookup('template', 'templates/frontend-service.yml.j2') }}"
+
+- name: Apply ingress (optional)
+  when: enable_ingress | bool
+  community.kubernetes.k8s:
+    state: present
+    definition: "{{ lookup('template', 'templates/ingress.yml.j2') }}"
+

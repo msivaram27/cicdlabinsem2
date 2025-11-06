@@ -1,0 +1,22 @@
+namespace: quizbuilder
+
+# Images
+backend_image: quizbuilder-backend:latest
+frontend_image: quizbuilder-frontend:latest
+
+# MySQL config
+db_name: quiz
+db_user: root
+db_password: password
+db_storage_size: 1Gi
+
+# Services
+backend_port: 9096
+frontend_port: 80
+backend_node_port: 30096
+frontend_node_port: 30080
+
+# Ingress (optional)
+enable_ingress: false
+ingress_host: quiz.local
+
